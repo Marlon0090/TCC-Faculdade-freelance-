@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editar minha conta</title>
+  <link rel="stylesheet" href="../css/conta.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/imask"></script>
+</head>
+
+<body>
+  <h1 class="textheader">Minha Conta (Perfil)</h1>
+  <div class="container">
+    <div class="sidebar">
+      <ul>
+        <li class="tab active" data-tab="info" role="tab" aria-selected="true">Informações Pessoais</li>
+        <li class="tab" data-tab="senha" role="tab" aria-selected="false">Controle de acesso</li>
+        <li class="tab" data-tab="notificacoes" role="tab" aria-selected="false">Notificações e Alertas</li>
+        <li class="tab" data-tab="conta" role="tab" aria-selected="false">Conta</li>
+      </ul>
+    </div>
+
+    <div class="content">
+      <!-- FORMULÁRIO de Informações Pessoais -->
+      <div id="info" class="tab-content">
+        <h2>Informações Pessoais</h2>
+
+        <form method="POST" action="../php/conta.php">
+          <div class="form-group">
+            <label for="cpf">CPF</label>
+            <input type="text" id="cpf" name="cpf" required placeholder="000.000.000-00" aria-describedby="cpfHelp">
+            <small id="cpfHelp" class="form-text text-muted">Digite seu CPF no formato 000.000.000-00.</small>
+          </div>
+
+          <div class="form-group">
+            <label for="birthdate">Data de Nascimento</label>
+            <input type="text" id="birthdate" name="data_nascimento" required placeholder="dd/mm/aaaa"
+              aria-describedby="birthdateHelp">
+            <small id="birthdateHelp" class="form-text text-muted">Digite sua data de nascimento no formato
+              dd/mm/aaaa.</small>
+          </div>
+
+          <div class="form-group">
+            <label for="city">Cidade</label>
+            <input type="text" id="city" name="cidade" list="city-list" required placeholder="Digite sua cidade"
+              aria-describedby="cityHelp">
+            <datalist id="city-list">
+              <option value="São Paulo">
+              <option value="Campinas">
+              <option value="Santos">
+              <option value="Sorocaba">
+              <option value="Ribeirão Preto">
+              <option value="São Bernardo do Campo">
+            </datalist>
+            <small id="cityHelp" class="form-text text-muted">Escolha sua cidade a partir da lista ou digite.</small>
+          </div>
+
+          <div class="form-group">
+            <label for="service-type">Você precisa do serviço ou vai fornecer?</label>
+            <select id="service-type" name="tipo_servico" required aria-describedby="serviceTypeHelp">
+              <option value="preciso">Preciso do serviço</option>
+              <option value="fornecerei">Fornecerei o serviço</option>
+            </select>
+            <small id="serviceTypeHelp" class="form-text text-muted">Escolha se você precisa de um serviço ou se você
+              vai fornecê-lo.</small>
+          </div>
+
+          <br>
+
+          <div class="btn-info">
+            <button class="btn" type="submit">Salvar</button>
+            <button class="btn" type="submit">Atualizar</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- SENHA -->
+      <div id="senha" class="tab-content hidden">
+        <h2>Alterar Senha</h2>
+        <form method="POST" action="../php/atualizar_senha.php">
+          <div class="form-group">
+            <label for="current-password">Senha atual</label>
+            <input type="password" id="current-password" name="current-password" required>
+          </div>
+          <div class="form-group">
+            <label for="new-password">Nova senha</label>
+            <input type="password" id="new-password" name="new-password" required>
+          </div>
+          <div class="form-group">
+            <label for="confirm-password">Confirmar nova senha</label>
+            <input type="password" id="confirm-password" name="confirm-password" required>
+          </div>
+          <button class="btn" type="submit">Atualizar Senha</button>
+        </form>
+        <script src="../javascript/senha.js"></script>
+      </div>
+
+
+      <!-- NOTIFICAÇÕES -->
+      <div id="notificacoes" class="tab-content hidden">
+        <section>
+          <h2>Notificações por E-mail</h2>
+          <div class="option">
+            <span>Receber alertas de novos projetos</span>
+            <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+          </div>
+          <div class="option">
+            <span>Receber novidades da plataforma</span>
+            <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+          </div>
+        </section>
+        <section>
+          <h2>Notificações Instantâneas</h2>
+          <div class="option">
+            <span>Quando me enviam uma mensagem</span>
+            <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+          </div>
+          <div class="option">
+            <span>Quando aceitam minha proposta</span>
+            <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+          </div>
+        </section>
+      </div>
+
+      <!-- ENCERRAR CONTA -->
+      <div id="conta" class="tab-content hidden">
+        <h2>Encerrar minha conta</h2>
+        <div class="alert">
+          <strong>Tem certeza que deseja fechar a sua conta?</strong><br />
+          Se você fechar a sua conta, você não será capaz de fazer login ou de receber qualquer comunicação do site.
+        </div>
+        <form id="close-account-form">
+          <label for="motivo">Motivo do fechamento</label>
+          <select id="motivo" required>
+            <option value="">-- Escolha uma razão --</option>
+            <option value="1">Não encontrei projetos interessantes</option>
+            <option value="2">Problemas com o sistema</option>
+            <option value="3">Consegui um emprego fixo</option>
+            <option value="4">Outro motivo</option>
+          </select>
+          <button type="button" class="btn btn-danger" onclick="solicitarTokenExclusao()">
+            Solicitar Token por E-mail</button>
+
+          <div id="token-area" class="hidden">
+            <label for="token">Digite o token enviado ao seu e-mail:</label>
+            <input type="text" id="token" placeholder="Ex: 123456">
+            <button onclick="confirmarExclusao()" class="btn btn-confirm">Confirmar Exclusão</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Confirmação via Token -->
+      <div id="area-token-exclusao" class="hidden">
+        <p>Enviamos um código de confirmação para seu e-mail. Digite abaixo:</p>
+        <input type="text" id="token-confirmacao" placeholder="Digite o token recebido">
+        <button class="btn btn-confirm" onclick="confirmarExclusaoConta()">Confirmar Exclusão</button>
+      </div>
+    </div>
+
+  </div>
+  </div>
+
+  <script>
+    // Função para exibir a política de permanência antes de solicitar o token
+    function solicitarTokenExclusao() {
+      const motivo = document.getElementById('motivo').value;
+      if (!motivo) {
+        alert("Por favor, selecione um motivo para o fechamento da conta.");
+        return;
+      }
+
+      const confirmacao = confirm(
+        "Antes de prosseguir, lembre-se dos benefícios de manter sua conta ativa:\n\n" +
+        "- Acesso a novos projetos e clientes\n" +
+        "- Construção da sua reputação na plataforma\n" +
+        "- Comunicação contínua com contratantes\n\n" +
+        "Deseja continuar com a solicitação de exclusão?"
+      );
+
+      if (!confirmacao) return;
+
+      // Aqui você enviaria uma requisição ao backend para enviar o token por e-mail
+      alert("Um token de confirmação foi enviado para o seu e-mail.");
+
+      // Mostra o campo para digitar o token
+      document.getElementById('token-area').classList.remove('hidden');
+    }
+
+    // Função para confirmar exclusão com o token digitado
+    function confirmarExclusao() {
+      const token = document.getElementById('token').value;
+
+      if (!token) {
+        alert("Por favor, insira o token recebido por e-mail.");
+        return;
+      }
+
+      // Aqui você faria a validação do token com o backend
+      if (token === "123456") { // Simulação
+        alert("Conta excluída com sucesso.");
+        // Redirecionar para a página inicial, ou logout, etc.
+        window.location.href = "../logout.php"; // Altere para a URL desejada
+      } else {
+        alert("Token inválido. Verifique o código e tente novamente.");
+      }
+    }
+  </script>
+
+
+  <script>
+    // Máscaras
+    IMask(document.getElementById('cpf'), { mask: '000.000.000-00' });
+    IMask(document.getElementById('birthdate'), { mask: '00/00/0000' });
+
+    // Troca de abas
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', function () {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+
+        document.querySelectorAll('.tab-content').forEach(content => content.classList.add('hidden'));
+        const contentId = this.getAttribute('data-tab');
+        document.getElementById(contentId).classList.remove('hidden');
+      });
+    });
+  </script>
+</body>
+
+</html>

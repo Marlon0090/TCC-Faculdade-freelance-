@@ -1,0 +1,216 @@
+/* Estilo específico para a página "Seja um profissional" */
+
+:root {
+    --color-primary: #fc6b0a;
+    --color-secundary: #fff;
+    --color-text: #000;
+    --color-textsecundario: #008cff;
+    --color-btn: #5b21b6;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.card-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    background-image: url('../src/logoInfo.png'); /* ou uma versão da logo em baixa opacidade */
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: cover;
+}
+
+.card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+    padding: 30px 70px;
+    width: 100%;
+    max-width: 800px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px #000;
+
+}
+
+.form-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 6px;
+    color: #495057;
+    font-weight: 500;
+    font-size: 18px;
+}
+
+.form-group input,
+.form-group textarea {
+    padding: 12px 14px;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    background-color: #f8f9fa;
+    font-size: 18px;
+    transition: border-color 0.2s ease;
+    width: 100%;
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--color-btn);
+    outline: none;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.form-container button:hover {
+    background: linear-gradient(to right, #4f46e5, #6d28d9);
+}
+
+.info-container {
+    background-color: #f8f9fc;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 25px 20px;
+    margin-top: 30px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.03);
+    word-wrap: break-word;
+    word-break: break-word;
+    text-align: center;
+}
+
+.info-container h4 {
+    color: #333;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e9ecef;
+    padding-bottom: 10px;
+}
+
+.info-img {
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    image-rendering: pixelated;
+}
+
+.info-container p {
+    margin-bottom: 15px;
+    color: #555;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.info-container a {
+    color: #6366f1;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.info-container a:hover {
+    text-decoration: underline;
+}
+
+.btn-info {
+    background-color: #ffffff;
+    color: var(--color-btn);
+    border: 2px solid var(--color-btn);
+    padding: 12px 22px;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+    width: 300px;
+    transition: transform 0.3s ease-in-out;
+
+}
+
+.btn-info:hover {
+    background-color: #5b21b6;
+    color: #ffffff;
+}
+
+.checkbox-wrapper {
+    margin: 15px 0;
+}
+
+.check-label {
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+    cursor: pointer;
+    gap: 10px;
+}
+
+.check-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #007BFF;
+    /* cor do checkbox (pode ser trocada) */
+    cursor: pointer;
+}
+
+/* stilo do Modal */
+
+.btn-view {
+    padding: 10px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 30px;
+    border: 2px solid var(--color-btn);
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 10% auto;
+    padding: 20px;
+    border-radius: 8px;
+    width: 80%;
+    max-width: 800px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+.close {
+    color: #aaa;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 28px;
+    cursor: pointer;
+}

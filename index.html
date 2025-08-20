@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <script src="./javascript/modallogin.js"></script>
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <title>Conecta Serviço</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo"><img src="src/MULTSERV-LOGO.png" alt="Logo da MultServ"></div>
+        <nav>
+            <ul>
+                <li><a href="#">Início</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#serviços">Serviços</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+
+        <div class="buttons">
+            <button id="openModalBtn" class="shadow__btn" data-toggle="modal" data-target="#myModal">Entrar</button>
+
+
+            <div class="modal fade" id="myModal" role="dialog">
+                <div class="modal-dialog">
+
+
+                    <section class="login">
+                        <form action="./php/verifica_login.php" method="post">
+
+                            <h1>Login</h1>
+
+                            <section class="input-box">
+                                <input type="email" name="email" id="cxemail" placeholder="E-mail" required>
+                                <i class="bi bi-person-fill" title="Icone de usúario"></i>
+                            </section>
+
+                            <section class="input-box">
+                                <input type="password" placeholder="Senha" id="cxsenha" required>
+                                <i class="bi bi-lock-fill" title="Icone de senha"></i>
+                            </section>
+
+                            <section class="lembrar-senha">
+                                <div class="lembrar-box">
+                                    <input type="checkbox" id="lembrar">
+                                    <label for="lembrar">Lembrar meus dados</label>
+                                </div>
+                                <a href="#" data-toggle="modal" data-target="#modalRecuperarSenha">Esqueci minha
+                                    senha?</a>
+                            </section>
+
+
+                            <button type="submit" class="btn" onclick="logar(event)">Acessar Conta</button>
+
+
+                            <section class="cadastro">
+                                <p>Não possui cadastro? <a href="./screen/formcadastro.html">Cadastre-se</a></p>
+                            </section>
+
+                        </form>
+                    </section>
+
+                </div>
+
+            </div>
+
+            <script src="./javascript/pdv_modal.js"></script>
+
+            <!-- Modal Recuperar Senha -->
+            <div class="modal fade" id="modalRecuperarSenha" role="dialog">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <section class="login">
+                            <form action="./php/recuperadorsenha/recuperar_senha.php" method="POST">
+
+                                <h1>Recuperar Senha</h1>
+                                <section class="input-box">
+                                    <input type="email" placeholder="Digite seu e-mail" name="email" required>
+                                    <i class="bi bi-envelope-fill" title="Icone de email"></i>
+                                </section>
+                                <button type="submit" class="btn">Enviar Link</button>
+                            </form>
+                            <script src="./javascript/recuperar_senha.js"></script>
+
+                        </section>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="cadastro-btn">
+                <a href="./screen/formcadastro.html"><button class="shadow__btn">Cadastre-se</button></a>
+            </div>
+
+        </div>
+
+        <!-- Ícone de usuário com dropdown -->
+        <div class="dropdown" id="dropdown-user" style="display: none;">
+            <div id="user-icon" class="user-icon">
+                <i class="bi bi-person-circle" title="Ícone de usuário"></i>
+            </div>
+            <div class="dropdown-content">
+                <a href="./screen/conta.html">Meu Perfil</a>
+                <a href="#" id="logout-btn">Sair</a>
+            </div>
+        </div>
+        
+
+    </header>
+
+    <!-- Conteudo de marketplace-->
+
+    <section class="hero">
+        <div class="content-hero">
+            <h1 class="text-hero">Descubra, Conecte-se <span>e Contrate Melhores Freelancers</span></h1>
+            <p class="sub-texto">O maior marketplace digital para encontrar profissionais qualificados para seu projeto.
+            </p>
+            <div class="content-btn">
+                <a href="#contratar"><button class="btn-servico">Eu quero Contratar</button></a>
+                <a href="./screen/seja_um_profissional.html"><button class="btn-servico">Eu quero Trabalhar</button></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cards-->
+
+    <main class="content-card" id="serviços">
+        <div class="text-card" id="contratar">
+            <p>Serviços</p>
+            <span>Conheça nosso portfólio de serviços</span>
+        </div>
+        <section class="container-card" id="cards-container"></section>
+    </main>
+
+    <script src="./javascript/data.js"></script>
+    <script src="./javascript/components.js"></script>
+
+
+
+    <!-- Quem somos-->
+
+    <section class="container-quemsomos" id="sobre">
+
+        <div class="text-quemsomos">
+            <h2>Quem somos, MultServ?</h2>
+            <p>A Multserv é uma plataforma inovadora dedicada a conectar clientes e prestadores de serviços de maneira
+                rápida, segura e eficiente. Através da nossa plataforma, oferecemos uma ampla gama de serviços, desde
+                profissionais autônomos até empresas especializadas, garantindo que os usuários encontrem exatamente o
+                que precisam com facilidade.</p>
+            <a class="btn" href="./screen/quemsomos.html">Saiba Mais</a>
+        </div>
+
+    </section>
+
+    <!-- Conteúdo Como funciona Multserv -->
+
+    <section class="containercomofunciona">
+
+        <div>
+            <h2>Como a MultServ funciona para o Profissional?</h2>
+        </div>
+
+        <div class="contentinformacoes">
+            <div class="textinformacoes">
+                <i class="bi bi-person-badge-fill"></i>
+                <h3>O profissional cria um perfil</h3>
+            </div>
+            <div class="textinformacoes">
+                <i class="bi bi-list-check"></i>
+                <h3>Verifica os pedidos e avalia</h3>
+            </div>
+            <div class="textinformacoes">
+                <i class="bi bi-inbox-fill"></i>
+                <h3>Recebimento de Propostas</h3>
+            </div>
+            <div class="textinformacoes">
+                <i class="bi bi-chat-dots-fill"></i>
+                <h3>Chat e Agendamento</h3>
+            </div>
+            <div class="textinformacoes">
+                <i class="bi bi-briefcase-fill"></i>
+                <h3>Realização do Serviço e Pagamento</h3>
+            </div>
+            <div class="textinformacoes">
+                <i class="bi bi-star-fill"></i>
+                <h3>Avaliações</h3>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Conteúdo Contato -->
+
+    <section class="contato" id="contato">
+        <div class="container">
+            <h2>Entre em Contato</h2>
+            <form id="formContato" action="#" method="POST">
+                <div class="input-group">
+                    <label for="nome">Nome</label>
+                    <input type="text" id="nome" name="nome" required aria-required="true" placeholder="Seu nome">
+                </div>
+                <div class="input-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" required placeholder="Seu e-mail">
+                </div>
+                <div class="input-group">
+                    <label for="mensagem">Mensagem</label>
+                    <textarea id="mensagem" name="mensagem" rows="4" required
+                        placeholder="Sua mensagem aqui..."></textarea>
+                </div>
+                <button type="submit" class="btncontato">Enviar</button>
+
+                <div id="mensagemFeedback" style="display: none; color: green; margin-top: 10px;"></div>
+
+            </form>
+        </div>
+    </section>
+
+    <script src="./javascript/contato.js"></script>
+
+    <!-- Conteúdo de avaliação-->
+    <section class="container-avaliacao">
+        <div class="avaliacao-box">
+            <h2>Deixe sua avaliação</h2>
+            <form id="formAvaliacao" action="../freelance_oficial/php/salvar_comentario.php" method="post">
+
+                <div class="text-comentario">
+                    <label for="comentario">Comentário:</label><br>
+                    <textarea name="comentario" id="comentario" required
+                        placeholder="Escreva seu comentário aqui..."></textarea><br>
+                </div>
+
+                <div class="estrelas" aria-label="Escolha sua nota">
+                    <input type="radio" id="estrela5" name="nota" value="5">
+                    <label for="estrela5" title="5 estrelas">★</label>
+
+                    <input type="radio" id="estrela4" name="nota" value="4">
+                    <label for="estrela4" title="4 estrelas">★</label>
+
+                    <input type="radio" id="estrela3" name="nota" value="3">
+                    <label for="estrela3" title="3 estrelas">★</label>
+
+                    <input type="radio" id="estrela2" name="nota" value="2">
+                    <label for="estrela2" title="2 estrelas">★</label>
+
+                    <input type="radio" id="estrela1" name="nota" value="1">
+                    <label for="estrela1" title="1 estrela">★</label>
+                </div>
+
+                <button type="submit">Enviar Avaliação</button>
+            </form>
+        </div>
+    </section>
+
+    <script src="./javascript/avaliacao.js"></script>
+
+
+    <section class="comentarios" id="comentarios">
+        <h3>Comentários Recentes</h3>
+        <div id="listaComentarios"></div>
+    </section>
+
+
+    <script src="././javascript/comentarios.js"></script>
+
+    <!-- Conteúdo rodapé -->
+    <footer>
+
+        <section class="container-footer">
+
+            <div class="box-footer">
+
+                <div class="logo">
+                    <img src="src/MULTSERV-LOGO.png" alt="Logo da MultServ">
+                </div>
+
+                <div class="contatos">
+                    <p><i class="bi bi-whatsapp" title="Contato do whatsapp"></i><a href="https://bit.ly/4afDQkQ">+55
+                            (11) 97492-2814</a></p><br>
+                    <p><i class="bi bi-envelope" title="Email da MultServ"></i><a
+                            href="mailto:multserv@gmail.com">multserv@gmail.com</a>
+                    </p>
+                </div>
+
+                <div class="redes-sociais">
+                    <a href="#" aria-label="Ir para o Facebook">
+                        <button aria-label="Facebook">
+                            <i class="bi bi-facebook"></i>
+                        </button>
+                    </a>
+
+                    <a href="#" aria-label="Ir para o Instagram">
+                        <button aria-label="Instagram">
+                            <i class="bi bi-instagram"></i>
+                        </button>
+                    </a>
+
+                    <a href="#" aria-label="Ir para o Youtube">
+                        <button aria-label="Youtube">
+                            <i class="bi bi-youtube"></i>
+                        </button>
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="box-footer">
+                <h3>INSTITUCIONAL</h3>
+                <ul class="content-footer">
+                    <li><a href="./screen/quemsomos.html" target="_blank">Quem Somos</a></li>
+                    <li><a href="mailto:multserv@gmail.com" target="_blank">Fale conosco</a></li>
+
+                </ul>
+            </div>
+
+            <div class="box-footer">
+                <h3>AJUDA E SUPORTE</h3>
+                <ul class="content-footer">
+                    <li><a href="./screen/politicaprivacidade.html" target="_blank">Política de privacidade</a></li>
+                    <li><a href="./screen/termo_de_uso.html" target="_blank">Termo de uso</a></li>
+                    <li><a href="./screen/conformidade_lgpd.html" target="_blank">Conformidade e LGPD</a></li>
+                </ul>
+            </div>
+
+
+
+
+            <div class="box-footer">
+                <h3>FORMAS DE PAGAMENTO</h3>
+                <ul class="card-footer">
+                    <li><i class="bi bi-credit-card-2-back-fill"></i></li>
+                    <li><i class="bi bi-credit-card"></i></li>
+                    <li><i class="bi bi-person-vcard-fill"></i></li>
+                    <li><i class="bi bi-credit-card-2-front"></i></li>
+                </ul>
+            </div>
+
+        </section>
+
+        <div class="linhadivisoria"></div>
+
+        <div class="text-footer">
+
+            <p>© 2025 - Todos os direitos reservados a MultServ - Serviços de Freelancer. CNPJ: 00.000.000/0000-00</p>
+
+        </div>
+
+    </footer>
+
+    <script src="./javascript/scrollreveal.js"></script>
+
+
+</body>
+
+
+</html>

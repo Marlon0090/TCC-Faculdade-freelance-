@@ -1,0 +1,240 @@
+/* Estilo específico para a página Cadastro */
+:root {
+    --color-primary: #fc6b0a;
+    --color-secundary: #fff;
+    --color-text: #000;
+    --color-textsecundario: #008cff;
+    --color-btn: #5b21b6;
+}
+
+html {
+    scroll-behavior: smooth;
+    height: 100%;
+    /* Garante que o html ocupe toda a altura */
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #f4f4f4;
+}
+
+
+/* Estilização do header */
+
+header {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    background: var(--color-text);
+    flex-wrap: wrap;
+    padding: 10px 20px;
+}
+
+header .logo img {
+    width: 70px;
+    height: 70px;
+}
+
+header .logo img:hover {
+    transform: scale(1.2);
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Estilização do Formulario de Cadastro */
+
+.container {
+    display: flex;
+    flex-direction: column;
+    border: 2px solid var(--color-text);
+    border-radius: 5px;
+    border: 2px solid #3E445B;
+    width: 750px;
+    max-width: 90%;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    margin: 20px auto;
+    padding-bottom: 20px;
+}
+
+.grid-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.header {
+    padding: 30px 40px;
+    text-align: center;
+}
+
+.header h2 {
+    font-weight: 600;
+    color: var(--color-text);
+    font-size: 30px;
+    margin: 0;
+}
+
+.form {
+    padding: 0 40px;
+}
+
+.form-control {
+    margin-bottom: 15px;
+    padding-bottom: 20px;
+    position: relative;
+}
+
+.form-control label {
+    display: inline-block;
+    margin-bottom: 5px;
+    color: #828CAD;
+}
+
+.form-control input {
+    border: 2px solid #3E445B;
+    border-radius: 5px;
+    outline: 0;
+    display: block;
+    font-size: 14px;
+    width: 100%;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+.form-control.success input {
+    border: 3px solid #4ECA64;
+}
+
+.form-control.error input {
+    border: 3px solid #DB5A5A;
+}
+
+.form-control.error i.img-error {
+    visibility: visible;
+}
+
+.form-control.success i.img-success {
+    visibility: visible;
+}
+
+.form-control.error small {
+    color: #DB5A5A;
+    visibility: visible;
+}
+
+.form-control i {
+    position: absolute;
+    top: 45px;
+    right: 10px;
+    visibility: hidden;
+}
+
+.form-control small {
+    visibility: hidden;
+    position: absolute;
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+.form button {
+    background-color: var(--color-textsecundario);
+    border-radius: 5px;
+    color: #fff;
+    padding: 15px;
+    font-size: 16px;
+    /* Aumentei um pouco a fonte do botão */
+    font-weight: 600;
+    width: 100%;
+    margin-top: 15px;
+    /* Adicionei margem superior ao botão */
+    cursor: pointer;
+    border: none;
+}
+
+.form button:hover {
+    background-color: #584ff5;
+    transition: 0.3s;
+}
+
+/* EStilização Rodapé */
+
+footer {
+    margin-top: auto;
+    /* Empurra o rodapé para a parte inferior */
+    width: 100%;
+    background-color: var(--color-text);
+    color: var(--color-secundary);
+    text-align: center;
+    padding-bottom: 20px;
+    /* Adiciona padding inferior ao rodapé */
+}
+
+.linhadivisoria {
+    width: 100%;
+    height: 2px;
+    background-color: var(--color-secundary);
+    margin-bottom: 10px;
+    /* Adiciona margem inferior à linha divisória */
+}
+
+.text-footer p {
+    padding: 10px 20px;
+    /* Reduzi o padding vertical */
+    font-size: 0.9em;
+    /* Reduzi um pouco o tamanho da fonte do rodapé */
+    margin: 0;
+    /* Removi margens padrão do parágrafo */
+}
+
+/* stilo do Modal */
+
+.btn-view {
+    padding: 10px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 30px;
+    border: 2px solid var(--color-btn);
+    margin-top: 20px;
+}
+
+.btn-view:hover {
+    background-color: var(--color-btn);
+    transition: 0.7s;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 10% auto;
+    padding: 20px;
+    border-radius: 8px;
+    width: 80%;
+    max-width: 800px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+.close {
+    color: #aaa;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 28px;
+    cursor: pointer;
+}
